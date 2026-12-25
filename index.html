@@ -1,65 +1,98 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Untuk Awak</title>
+<title>For You</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#f5d67b;font-family:Georgia,serif;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
-  canvas{position:fixed;inset:0}
-  #box{position:relative;z-index:2;padding:24px;max-width:700px}
-  #text{font-size:clamp(22px,5vw,38px);line-height:1.6;min-height:120px;text-shadow:0 0 20px rgba(245,214,123,.6)}
-  #final{display:none}
-  #final h1{font-size:clamp(38px,9vw,72px);letter-spacing:2px;text-shadow:0 0 30px rgba(245,214,123,.9)}
-  #final p{margin-top:18px;font-size:clamp(17px,4vw,22px);color:#fff;line-height:1.7}
-  button{margin-top:28px;background:transparent;color:#f5d67b;border:1px solid #f5d67b;padding:14px 34px;border-radius:999px;font-size:17px;font-family:Georgia,serif;cursor:pointer}
-  button:hover{background:#f5d67b;color:#000}
-  .heart{position:fixed;bottom:-40px;color:#f5d67b;z-index:1;animation:naik linear forwards;text-shadow:0 0 14px #f5d67b}
-  @keyframes naik{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  body{background:#000;color:#f5d67b;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+  canvas{position:fixed;inset:0;z-index:0}
+  #box{position:relative;z-index:2;padding:30px 20px;max-width:760px;width:100%}
+  #text{font-size:clamp(22px,5vw,38px);line-height:1.6;min-height:110px;text-shadow:0 0 20px rgba(245,214,123,.6)}
+  button{margin-top:26px;background:transparent;color:#f5d67b;border:1px solid #f5d67b;padding:14px 36px;border-radius:999px;font-size:17px;font-family:Georgia,serif;cursor:pointer;transition:.3s}
+  button:hover{background:#f5d67b;color:#000;box-shadow:0 0 30px rgba(245,214,123,.7)}
+  #final{display:none;animation:muncul 1.6s ease}
+  @keyframes muncul{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  #final h1{font-size:clamp(38px,9vw,74px);line-height:1.15;text-shadow:0 0 34px rgba(245,214,123,.95)}
+  #final .sub{margin-top:18px;font-size:clamp(16px,4vw,21px);color:#fff;line-height:1.75}
+  .photos{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:34px 0 8px}
+  .polaroid{background:#fff;padding:10px 10px 34px;width:190px;box-shadow:0 14px 34px rgba(0,0,0,.75);transition:.35s}
+  .polaroid:hover{transform:rotate(0deg) scale(1.06)!important;z-index:3}
+  .polaroid img{width:100%;height:190px;object-fit:cover;display:block}
+  .polaroid span{color:#333;font-size:15px;font-style:italic;display:block;margin-top:9px}
+  .p1{transform:rotate(-5deg)} .p2{transform:rotate(3deg) translateY(12px)} .p3{transform:rotate(-2deg)}
+  .cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .card{width:205px;min-height:118px;border:1px solid rgba(245,214,123,.65);border-radius:16px;padding:20px 16px;cursor:pointer;background:rgba(245,214,123,.05);transition:.3s;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1.55}
+  .card:hover{background:rgba(245,214,123,.14);transform:translateY(-4px)}
+  .heart{position:fixed;bottom:-40px;color:#f5d67b;z-index:1;animation:naik linear forwards;text-shadow:0 0 14px #f5d67b;pointer-events:none}
+  @keyframes naik{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  .confetti{position:fixed;top:-14px;z-index:4;pointer-events:none;animation:jatuh linear forwards}
+  @keyframes jatuh{to{transform:translateY(112vh) rotate(680deg);opacity:.15}}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
 <div id="box">
-  <div id="text">Ada sesuatu untuk awak...</div>
-  <button id="btn" onclick="mula()">Klik Sini</button>
+  <div id="text">I made something for you...</div>
+  <button id="btn" onclick="start()">Open This</button>
+
   <div id="final">
-    <h1>Happy Birthday,<br>Sayang</h1>
-    <p>Semoga tahun ni bagi awak semua benda baik<br>yang awak selalu doakan dalam diam.<br><br>Terima kasih sebab wujud.</p>
+    <h1>Happy Birthday,<br>My Love</h1>
+    <p class="sub">May this year give you everything<br>you have quietly prayed for.<br><br>Thank you for existing.</p>
+
+    <div class="photos">
+      <div class="polaroid p1"><img src="1.jpg" onerror="this.parentElement.style.display='none'"><span>my favourite smile</span></div>
+      <div class="polaroid p2"><img src="2.jpg" onerror="this.parentElement.style.display='none'"><span>my favourite day</span></div>
+      <div class="polaroid p3"><img src="3.jpg" onerror="this.parentElement.style.display='none'"><span>my favourite person</span></div>
+    </div>
+
+    <p class="sub">Tap each card</p>
+    <div class="cards">
+      <div class="card" onclick="this.textContent='Your laugh is my favourite sound in the world.'">Reason One</div>
+      <div class="card" onclick="this.textContent='You make ordinary days feel special.'">Reason Two</div>
+      <div class="card" onclick="this.textContent='I would choose you, in every lifetime.'">Reason Three</div>
+    </div>
   </div>
 </div>
 <script>
 const c=document.getElementById('stars'),x=c.getContext('2d');
-let W,H,bintang=[];
-function saiz(){W=c.width=innerWidth;H=c.height=innerHeight;
-  bintang=Array.from({length:180},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,a:Math.random()}));}
-saiz();addEventListener('resize',saiz);
-(function lukis(){x.clearRect(0,0,W,H);
-  bintang.forEach(b=>{b.a+=.02;x.globalAlpha=.4+Math.abs(Math.sin(b.a))*.6;
-    x.fillStyle='#ffe9a8';x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill();});
-  requestAnimationFrame(lukis);})();
+let W,H,stars=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+  stars=Array.from({length:190},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,a:Math.random()*7}));}
+resize();addEventListener('resize',resize);
+(function draw(){x.clearRect(0,0,W,H);
+  stars.forEach(s=>{s.a+=.02;x.globalAlpha=.35+Math.abs(Math.sin(s.a))*.65;
+    x.fillStyle='#ffe9a8';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();});
+  requestAnimationFrame(draw);})();
 
-const ayat=[
-  "Hari ni bukan hari biasa.",
-  "Hari ni hari orang yang paling istimewa...",
-  "dilahirkan ke dunia ni.",
-  "Dan aku bersyukur, sebab dalam ramai-ramai manusia,",
-  "aku jumpa awak."
+const lines=[
+  "Today is not an ordinary day.",
+  "Today, someone truly special...",
+  "was born into this world.",
+  "And out of billions of people,",
+  "somehow, I found you."
 ];
 let i=0;
-function taip(s,siap){const el=document.getElementById('text');el.textContent='';let j=0;
-  const t=setInterval(()=>{el.textContent+=s[j++];if(j>=s.length){clearInterval(t);setTimeout(siap,1600);}},55);}
-function seterusnya(){if(i<ayat.length){taip(ayat[i++],seterusnya);}
+function type(s,done){const el=document.getElementById('text');el.textContent='';let j=0;
+  const t=setInterval(()=>{el.textContent+=s[j++];if(j>=s.length){clearInterval(t);setTimeout(done,1650);}},52);}
+function next(){if(i<lines.length){type(lines[i++],next);}
   else{document.getElementById('text').style.display='none';
-    document.getElementById('final').style.display='block';love();}}
-function mula(){document.getElementById('btn').style.display='none';seterusnya();}
-function love(){setInterval(()=>{const h=document.createElement('div');
-  h.className='heart';h.textContent='♥';
-  h.style.left=Math.random()*100+'vw';
-  h.style.fontSize=(16+Math.random()*30)+'px';
+    document.getElementById('final').style.display='block';hearts();confetti();}}
+function start(){document.getElementById('btn').style.display='none';next();}
+function hearts(){setInterval(()=>{const h=document.createElement('div');
+  h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(15+Math.random()*30)+'px';
   h.style.animationDuration=(4+Math.random()*4)+'s';
-  document.body.appendChild(h);setTimeout(()=>h.remove(),8000);},350);}
+  document.body.appendChild(h);setTimeout(()=>h.remove(),8500);},340);}
+function confetti(){for(let n=0;n<130;n++){const d=document.createElement('div');
+  d.className='confetti';d.style.left=Math.random()*100+'vw';
+  d.style.width=d.style.height=(5+Math.random()*7)+'px';
+  d.style.background=['#f5d67b','#fff3c4','#d4af37','#ffffff'][n%4];
+  d.style.borderRadius=Math.random()>.5?'50%':'2px';
+  d.style.animationDuration=(2.6+Math.random()*2.6)+'s';
+  d.style.animationDelay=(Math.random()*.8)+'s';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),6500);}}
 </script>
 </body>
 </html>
